@@ -19,8 +19,8 @@ Simple script that limits uTorrent bandwidth by enabling the uTorrent scheduler 
       --upasswd UPASSWD     uTorrent WebUI password.
       --level {info,all,warning,critical,error,debug}
                             Console messages are filtered by this severity.
-      --logfile LOGFILE     Name of the log file. The log file is not filtered by
-                            the level setting.
+      --logfile LOGFILE     Name of the log file. The log file is not filtered
+                            by the level setting.
 
 **Installation**
 
