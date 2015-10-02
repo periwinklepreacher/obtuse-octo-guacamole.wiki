@@ -1,9 +1,25 @@
-## <span style="background-color:yellow; ">rtorrent OpenVPN Debian Linux (Mint 17.2)</span>
+## <span style="background-color:yellow; ">rtorrent Upstart OpenVPN Debian Linux AMD64 (Mint 17.2)</span>
 
-Follow this link to get rtorrent installed and running on a debian system (skip the init.d integration as the scripts that follow use upstart and openvpn to secure and control an rtorrent daemon):
-http://terminal28.com/how-to-install-and-configure-rutorrent-rtorrent-libtorrent-xmlrpc-screen-debian-7-wheezy/
+Follow this link to get rtorrent installed and running on a debian system:
+[How to Install and Configure: ruTorrent, rTorrent, Libtorrent, XMLRPC, Screen (Debian 7 Wheezy) ](http://terminal28.com/how-to-install-and-configure-rutorrent-rtorrent-libtorrent-xmlrpc-screen-debian-7-wheezy/)
+
+> NOTES:
+
+> Skip the init.d integration as the scripts that follow use `upstart` and `openvpn` to secure and monitor an rtorrent daemon.
+
+> `dtach` instead of `screen` is used to disconnect the controlling terminal. `screen` may work fine but has not been tested. `upstart` is unusable and annoyingly unstable when process forks are misconfigured. BEWARE!
+
+> Install XMLRPC. `--disable-cplusplus` was not required for `sudo ./configure`.
 
 **rtorrent upstart (these files should be copied to /etc/init)**
+
+Upstart is an event-based replacement for the /sbin/init daemon which handles starting of tasks and services during boot, stopping them during shutdown and supervising them while the system is running.
+
+It was originally developed for the Ubuntu distribution, but is intended to be suitable for deployment in all Linux distributions as a replacement for the venerable System-V init.
+
+
+
+These `upstart` service definitions are invoked when `upstart` `torrent-up` and `torrent-down` events are emitted by the bash scripts referenced in `torrent.openvpn.conf`. Extensive pre-checking is done to verify that all configuration requirements are satisfied and that errors are logged. Look in `/var/log/syslog` for `torrent` or `port-forward` problems.
 
 | file | description |
 |------|-------------|
