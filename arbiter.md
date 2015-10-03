@@ -36,15 +36,34 @@ Run manually to verify installation and file permissions then add to cron.
 ```
 crontab -e
 */5 * * * * /root/arbiter --shost sabhost --sport 8100 --apikey 9d35c65529e0229f1ae3f \
-                          --uhost uthost --uport 8200 --uname homer --upasswd doh >/dev/null 2>&1
+                          --uhost uthost --uport 8200 --uname homer --upasswd doh \
+                          >/dev/null 2>&1
 ```
 
 **Verification**
 
-| description | shell command | verify |
-|-------------|---------------|--------|
-| Python 2.7.X is installed | `python2 --version` | Python 2.7.10 |
-| Execute permissions are set | `ls -la arbiter` | -rwxr-xr-x 1 root root 8221 Jan 04 19:02 arbiter |
-| SABnzbd Host, Port, Key are configured and enabled | SABnzbd > Config > General | http://wiki.sabnzbd.org/configure-general-0-7 |
-| uTorrent Host, Port, User, Password are configured and enabled | uTorrent > Preferences > WebUI | http://forum.utorrent.com/topic/49588-%C2%B5torrent-webui/ |
-| Running manually generates a log entry (default location is /var/log/arbiter.log) | `tail -f /var/log/arbiter.log` | Jan-16 04:00:01 INFO SABnzbd is IDLE uTorrent sched_enable set to 0 Jan-16 13:50:01 INFO     SABnzbd is Downloading uTorrent sched_enable set to 1 |
+| Step 1 | Verify that Python 2.7.X is installed |
+|------:|:------|
+| Command | `python2 --version` |
+| Output | `Python 2.7.10` |
+
+| Step 2 | Verify that execute permissions are set properly |
+|------:|:------|
+| Command | `ls -la arbiter` |
+| Output | `-rwxr-xr-x 1 root root 8221 Jan 04 19:02 arbiter` |
+
+| Step 3 | Verify that SABnzbd Host, Port, Key are configured and enabled|
+|------:|:------|
+| Command | SABnzbd > Config > General |
+| Output | http://wiki.sabnzbd.org/configure-general-0-7 |
+
+| Step 4 | Verify that uTorrent Host, Port, User, Password are configured and enabled|
+|------:|:------|
+| Command | uTorrent > Preferences > WebUI |
+| Output | http://forum.utorrent.com/topic/49588-%C2%B5torrent-webui/ |
+
+| Step 5 | Verify that running `arbiter` manually in a bash shell generates a log entry (default location is `/var/log/arbiter.log`) |
+|------:|:------|
+| Command | `tail -f /var/log/arbiter.log` |
+| Output | `Jan-16 04:00:01 INFO SABnzbd is IDLE uTorrent sched_enable set to 0` |
+|| `Jan-16 13:50:01 INFO SABnzbd is Downloading uTorrent sched_enable set to 1` |
