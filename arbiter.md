@@ -29,8 +29,9 @@ Copy the arbiter script into a location accessible by cron. For example, as root
 
 Run manually to verify installation and file permissions then add to cron.
 ```
-/root/arbiter --shost sabnzbdhost --sport 8100 --apikey 9d35c65529e0229f1ae3f \
-              --uhost uthost --uport 8200 --uname homer --upasswd doh
+/root/arbiter \
+    --shost sabnzbdhost --sport 8100 --apikey 9d35c65529e0229f1ae3f \
+    --uhost uthost --uport 8200 --uname homer --upasswd doh
 ```
  Running the script every 5 to 15 mins should be fine.
 ```
