@@ -63,6 +63,7 @@ crontab -e
 |------:|:------|
 | Command | uTorrent > Preferences > WebUI |
 ![uTorrent WebUI Configuration](https://cloud.githubusercontent.com/assets/13878068/10261052/dc13b142-6953-11e5-98d9-d85308969b0c.jpg)
+
 | Step 5 | Verify that running `arbiter` manually in a bash shell generates a log entry (default location is `/var/log/arbiter.log`) |
 |------:|:------|
 | Command | `tail -f /var/log/arbiter.log` |
