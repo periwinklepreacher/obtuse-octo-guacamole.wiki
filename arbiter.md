@@ -29,14 +29,14 @@ Copy the arbiter script into a location accessible by cron. For example, as root
 
 Run manually to verify installation and file permissions then add to cron.
 ```
-/root/arbiter --shost sabhost --sport 8100 --apikey 9d35c65529e0229f1ae3f \
+/root/arbiter --shost sabnzbdhost --sport 8100 --apikey 9d35c65529e0229f1ae3f \
               --uhost uthost --uport 8200 --uname homer --upasswd doh
 ```
  Running the script every 5 to 15 mins should be fine.
 ```
 crontab -e
 */5 * * * * /root/arbiter \
-        --shost sabhost --sport 8100 --apikey 9d35c65529e0229f1ae3f \
+        --shost sabnzbdhost --sport 8100 --apikey 9d35c65529e0229f1ae3f \
         --uhost uthost --uport 8200 --uname homer --upasswd doh \
         >/dev/null 2>&1
 ```
@@ -56,7 +56,7 @@ crontab -e
 | Step 3 | Verify that SABnzbd Host, Port, Key are configured and enabled|
 |------:|:------|
 | Command | SABnzbd > Config > General |
-| Output | http://wiki.sabnzbd.org/configure-general-0-7 |
+![SABnzbd API Configuration](https://cloud.githubusercontent.com/assets/13878068/10260907/b18fc42e-694e-11e5-9ed0-e919ac78b959.jpg)
 
 | Step 4 | Verify that uTorrent Host, Port, User, Password are configured and enabled|
 |------:|:------|
