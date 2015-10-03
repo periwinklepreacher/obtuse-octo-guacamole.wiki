@@ -35,9 +35,9 @@ Run manually to verify installation and file permissions then add to cron.
  Running the script every 5 to 15 mins should be fine.
 ```
 crontab -e
-*/5 * * * * /root/arbiter --shost sabhost --sport 8100 --apikey 9d35c65529e0229f1ae3f \
-                          --uhost uthost --uport 8200 --uname homer --upasswd doh \
-                          >/dev/null 2>&1
+*/5 * * * * /root/arbiter \
+        --shost sabhost --sport 8100 --apikey 9d35c65529e0229f1ae3f \
+        --uhost uthost --uport 8200 --uname homer --upasswd doh >/dev/null 2>&1
 ```
 
 **Verification**
