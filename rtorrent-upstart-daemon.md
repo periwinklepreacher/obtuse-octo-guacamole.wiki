@@ -28,7 +28,7 @@ These `upstart` service definitions are invoked when `upstart` `torrent-up` and 
 
 In the context of an OpenVPN connection, split routing refers to the practice of routing only some traffic over the VPN, while letting other traffic directly access the Internet. What is routed over the VPN will be rtorrent traffic, while web surfing, email, etc. will go directly to the Internet. The rtorrent deamon is bound to the VPN tunnel, while using the default gateway of the physical address for everything else.
 
-Traffic is routed through the VPN by creating a routing table specific to the rtorrent application as done by `rtorrent-up.sh`, instructing OpenVPN server not to push routing information by using the `route-nopull` flag as configured by `torrent.openvpn.conf`, then by having rtorrent bind to the local IP address of the VPN tunnel using `-b <IP Address>` as defined in `rtorrent.conf`. This mechanism relies on the rtorrent application to be well behaved and to not leak directly to the internet even during failure scenarios.
+Traffic is routed through the VPN by creating a routing table specific to the rtorrent application as done by `rtorrent-up.sh`, instructing OpenVPN server not to push routing information by using the `route-nopull` flag as configured by `torrent.openvpn.conf`, then by having rtorrent bind to the local IP address of the VPN tunnel using the rtorrent command line option `-b <IP Address>` as defined in `rtorrent.conf`. This mechanism relies on the rtorrent application to be well behaved and to not leak directly to the internet even during failure scenarios.
 
 | file | description |
 |------|-------------|
