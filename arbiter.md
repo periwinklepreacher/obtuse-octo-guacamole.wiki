@@ -31,7 +31,7 @@ Run manually to verify installation and file permissions then add to cron.
 ```
 /root/arbiter \
     --shost sabnzbdhost --sport 8100 --apikey 9d35c65529e0229f1ae3f \
-    --uhost uthost --uport 8200 --uname homer --upasswd doh
+    --uhost utorrenthost --uport 8200 --uname homer --upasswd doh
 ```
  Running the script every 5 to 15 mins should be fine.
 ```
@@ -62,8 +62,7 @@ crontab -e
 | Step 4 | Verify that uTorrent Host, Port, User, Password are configured and enabled|
 |------:|:------|
 | Command | uTorrent > Preferences > WebUI |
-| Output | http://forum.utorrent.com/topic/49588-%C2%B5torrent-webui/ |
-
+![uTorrent WebUI Configuration](https://cloud.githubusercontent.com/assets/13878068/10261052/dc13b142-6953-11e5-98d9-d85308969b0c.jpg)
 | Step 5 | Verify that running `arbiter` manually in a bash shell generates a log entry (default location is `/var/log/arbiter.log`) |
 |------:|:------|
 | Command | `tail -f /var/log/arbiter.log` |
