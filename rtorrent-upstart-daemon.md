@@ -17,7 +17,7 @@ Upstart is an event-based replacement for the /sbin/init daemon which handles st
 
 It was originally developed for the Ubuntu distribution, but is intended to be suitable for deployment in all Linux distributions as a replacement for the venerable System-V init.
 
-These `upstart` service definitions are invoked when `upstart` `torrent-up` and `torrent-down` events are emitted by the bash scripts referenced in `torrent.openvpn.conf`. Extensive pre-checking is done to verify that all configuration requirements are satisfied and that errors are logged. Look in `/var/log/messages` for `torrent` or `port-forward` configuration problems.
+These `upstart` service definitions are invoked when `upstart` `torrent-up` and `torrent-down` events are emitted by the bash scripts referenced in `torrent.openvpn.conf`. Extensive pre-checking is done to verify that all configuration requirements are satisfied and that errors are logged. Look in `/var/log/messages` for any detected `torrent` or `port-forward` configuration problems.
 
 | file | description |
 |------|-------------|
