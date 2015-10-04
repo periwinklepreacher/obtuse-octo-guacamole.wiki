@@ -53,6 +53,7 @@ log_action_cont_msg "Restricting access to eth0 by ${OWNER} "
                -m owner --uid-owner ${OWNER} \
                -j DROP -m comment --comment RAKSHASA
 ```
+It may be over-engineered but this iptables rule prevents rtorrent from leaking directly to the internet even if rtorrent has a program bug that causes it to ignore the `-b <IP Address>` command-line option.
 
 **rtorrent XMLRPC (the following file should be renamed to rtrpc, made executable, and copied to /usr/bin)**
 
