@@ -17,7 +17,7 @@ Upstart is an event-based replacement for the /sbin/init daemon which handles st
 
 It was originally developed for the Ubuntu distribution, but is intended to be suitable for deployment in all Linux distributions as a replacement for the venerable System-V init.
 
-These `upstart` service definitions are invoked when `upstart` `torrent-up` and `torrent-down` events are emitted by the bash scripts referenced in `torrent.openvpn.conf`. Extensive pre-checking is done to verify that all configuration requirements are satisfied and that errors are logged. Look in `/var/log/syslog` for `torrent` or `port-forward` for reported problems.
+These `upstart` service definitions are invoked when `upstart` `torrent-up` and `torrent-down` events are emitted by the bash scripts referenced in `torrent.openvpn.conf`. Extensive pre-checking is done to verify that all configuration requirements are satisfied and that errors are logged. Look in `/var/log/messages` for `torrent` or `port-forward` for reported problems.
 
 | file | description |
 |------|-------------|
@@ -37,6 +37,22 @@ Traffic is routed through the VPN by creating a routing table specific to the rt
 | **torrent.openvpn.conf** | Sample OpenVPN configuration file. Pay attention to the following attributes: script-security, route-nopull, up, down, and auth-user-pass. |
 | **login.ini** | Two line file. First line is VPN username, and second line is VPN password. |
 | **pia-clientid.ini** | Unique string composed of letters and numbers. Can be generated using the following commands: <code>head -n 100 /dev/urandom &#124; md5sum &#124; tr -d " -"</code> |
+
+By default Mint uses `ufw` as a front-end for manipulating the `netfilter` firewall. Uncomplicated Firewall is particularly well-suited for host-based firewalls. The following example defines a rule to unambiguously restrict `rtorrent` to the local network and VPN by filtering the output chain based on the `rtorrent` user. See `setuid` definition in the `rtorrent.conf` upstart script.
+
+Unfortunately the following was implemented by replacing `ufw` with `iptables` suite of management tools. Mint network management appears to integrate tightly to `ufw` so the following example is probably not the best implementation.
+
+Add the following to `/etc/init.d/iptables-persistent`
+
+```
+OWNER=rakshasa
+LOCALNET=192.168.1.0/24
+log_action_cont_msg "Restricting access to eth0 by ${OWNER} "
+/sbin/iptables-save | /bin/grep -v RAKSHASA | /sbin/iptables-restore
+/sbin/iptables -I OUTPUT -o eth0 ! -d ${LOCALNET} \
+               -m owner --uid-owner ${OWNER} \
+               -j DROP -m comment --comment RAKSHASA
+```
 
 **rtorrent XMLRPC (the following file should be renamed to rtrpc, made executable, and copied to /usr/bin)**
 
